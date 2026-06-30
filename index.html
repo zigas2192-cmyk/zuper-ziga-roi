@@ -463,9 +463,9 @@ input[type=range] { width:100%; accent-color:var(--green); cursor:pointer; heigh
 
   <!-- YEAR TABS -->
   <div class="year-row">
-    <button class="yr" data-y="1" onclick="setYear(1)">1 ปี</button>
+    <button class="yr active" data-y="1" onclick="setYear(1)">1 ปี</button>
     <button class="yr" data-y="2" onclick="setYear(2)">2 ปี</button>
-    <button class="yr active" data-y="3" onclick="setYear(3)">3 ปี</button>
+    <button class="yr" data-y="3" onclick="setYear(3)">3 ปี</button>
   </div>
 
   <!-- DURABILITY SLIDER -->
@@ -490,22 +490,22 @@ input[type=range] { width:100%; accent-color:var(--green); cursor:pointer; heigh
       </div>
       <div class="field">
         <label>ราคาท่อชุบ</label>
-        <input type="number" id="pRust" value="280" min="1" inputmode="numeric" oninput="calc()">
+        <input type="number" id="pRust" value="580" min="1" inputmode="numeric" oninput="calc()">
         <div class="hint">฿ / เส้น</div>
       </div>
       <div class="field">
         <label>ราคา Zuper ZIGA</label>
-        <input type="number" id="pZiga" value="420" min="1" inputmode="numeric" oninput="calc()">
+        <input type="number" id="pZiga" value="690" min="1" inputmode="numeric" oninput="calc()">
         <div class="hint">฿ / เส้น</div>
       </div>
       <div class="field">
         <label>ค่าใบพัด</label>
-        <input type="number" id="labor" value="130" min="0" inputmode="numeric" oninput="calc()">
+        <input type="number" id="labor" value="150" min="0" inputmode="numeric" oninput="calc()">
         <div class="hint">฿ / ใบ (ประมาณการ)</div>
       </div>
       <div class="field">
         <label>ใบพัด/ท่อ</label>
-        <input type="number" id="propPipe" value="10" min="0" inputmode="numeric" oninput="calc()">
+        <input type="number" id="propPipe" value="6" min="0" inputmode="numeric" oninput="calc()">
         <div class="hint">ใบ / ท่อ 1 เส้น</div>
       </div>
     </div>
@@ -514,7 +514,7 @@ input[type=range] { width:100%; accent-color:var(--green); cursor:pointer; heigh
   <!-- RESULT -->
   <div class="sec">สรุปผล</div>
   <div class="result-hero">
-    <div class="rh-badge">ประหยัดกว่าใน <span id="yrLbl">3 ปี</span></div>
+    <div class="rh-badge">ประหยัดกว่าใน <span id="yrLbl">1 ปี</span></div>
     <div class="rh-amount" id="saving">฿0</div>
     <div class="rh-sub" id="savingSub">—</div>
     <div class="rh-chips">
@@ -557,7 +557,7 @@ input[type=range] { width:100%; accent-color:var(--green); cursor:pointer; heigh
 const MONTHS_PER_ROUND = 3;      // 1 ขอบเลี้ยง ≈ 3 เดือน
 const RUST_LIFE = 9;             // ท่อชุบ = 3 ขอบ × 3 เดือน
 let ZIGA_LIFE   = 12;            // Zuper ZIGA default = 4 ขอบ × 3 เดือน
-let selYear     = 3;
+let selYear     = 1;
 const DMG_RUST  = 0.50;          // ท่อชุบ: อัตราใบพัดเสีย 50% ต่อรอบเปลี่ยน
 const DMG_ZIGA  = 0.30;          // Zuper ZIGA: อัตราใบพัดเสีย 30% ต่อรอบเปลี่ยน
 
