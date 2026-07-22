@@ -517,9 +517,9 @@ input[type=range] { width:100%; accent-color:var(--green); cursor:pointer; heigh
     <div class="rh-badge">ประหยัดกว่าใน <span id="yrLbl">1 ปี</span></div>
     <div class="rh-amount" id="saving">฿0</div>
     <div class="rh-sub" id="savingSub">—</div>
-    <div class="rh-chips">
+    <div class="rh-chips" id="rhChips">
       <div class="rh-chip"><div class="cl">คืนทุนภายใน</div><div class="cv" id="payback">—</div></div>
-      <div class="rh-chip"><div class="cl">ประหยัด / ปี</div><div class="cv" id="perPipe">— บาท / ปี</div></div>
+      <div class="rh-chip" id="perPipeChip"><div class="cl">ประหยัด / ปี</div><div class="cv" id="perPipe">— บาท / ปี</div></div>
     </div>
   </div>
 
@@ -647,6 +647,10 @@ function calc() {
   }
   document.getElementById('payback').textContent = pb<1?'<1 ปี':pb<99?pb.toFixed(1)+' ปี':'>5 ปี';
   document.getElementById('perPipe').textContent = (annSv>=0?'':'-')+fN(Math.abs(annSv))+' บาท / ปี';
+  // ซ่อนชิป "ประหยัด/ปี" ในมุมมอง 1 ปี (เลี่ยงสับสนกับยอดประหยัดรวม) — แสดงเฉพาะ 2/3 ปี
+  const _one = selYear === 1;
+  document.getElementById('perPipeChip').style.display = _one ? 'none' : '';
+  document.getElementById('rhChips').style.gridTemplateColumns = _one ? '1fr' : '1fr 1fr';
 
   // table
   document.getElementById('t-pr').textContent  = B(pR);
